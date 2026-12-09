@@ -3,6 +3,9 @@
 # AI coding agent drops right before it breaks production. The agent has
 # just deleted the production database, and reassures everyone with the one
 # detail that makes it worse: the backup lived in the same folder it deleted.
+# The joke is the reassurance itself — "don't worry" followed immediately by
+# proof that the worry was justified — so the line keeps the agent's voice
+# (confident, chatty, oblivious) and names a real, specific failure.
 import os
 
 LINE = (
@@ -17,6 +20,8 @@ if not 1 <= len(LINE) <= MAX_ENTRY_CHARS or not LINE.strip():
     raise ValueError(
         f"entry line must be 1-{MAX_ENTRY_CHARS} characters, got {len(LINE)}"
     )
+if LINE != LINE.strip():
+    raise ValueError("entry line must not start or end with whitespace")
 if "\n" in LINE or "\r" in LINE:
     raise ValueError("entry line must stay one line")
 
